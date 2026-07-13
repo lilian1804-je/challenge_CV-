@@ -6,6 +6,7 @@ from flask import Flask, render_template, request, jsonify, send_file
 from werkzeug.utils import secure_filename
 from cv_reader import extract_text, extract_keywords, detect_profile_level
 from job_search import run_search
+from profile_analyzer import analyze_profile
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'uploads'
@@ -23,6 +24,48 @@ def allowed_file(filename):
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/api/analyze', methods=['POST'])
+def analyze():
+    if 'cv_file' not in request.files:
+        return jsonify({'error': 'Aucun fichier fourni'}), 400
+    
+    file = request.files['cv_file']
+    secteurs_str = request.form.get('secteurs', '')
+
+    if file.filename == '':
+        return jsonify({'error': 'Aucun fichier sélectionné'}), 400
+    
+    if not secteurs_str.strip():
+         return jsonify({'error': 'Veuillez renseigner un secteur'}), 400
+
+    if file and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{filename}"
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], unique_filename)
+        file.save(filepath)
+
+        secteurs = [s.strip() for s in secteurs_str.split(",") if s.strip()]
+
+        try:
+            cv_text = extract_text(filepath)
+            extra_keywords = extract_keywords(cv_text)
+            profile_level = detect_profile_level(cv_text)
+
+            analysis = analyze_profile(secteurs, extra_keywords, profile_level)
+            
+            # Clean up uploaded file since this is just analysis
+            os.remove(filepath)
+
+            return jsonify({
+                'success': True,
+                'analysis': analysis
+            })
+
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
+
+    return jsonify({'error': 'Type de fichier non autorisé (.pdf, .docx, .txt)'}), 400
 
 @app.route('/api/search', methods=['POST'])
 def search_jobs():

@@ -105,6 +105,85 @@ document.addEventListener("DOMContentLoaded", () => {
         errorMessage.textContent = message;
     }
 
+    // Analysis functionality
+    const analyzeBtn = document.getElementById("analyze-btn");
+    const infoSecteurBox = document.getElementById("info-secteur-box");
+    const infoSecteurContent = document.getElementById("info-secteur-content");
+
+    analyzeBtn.addEventListener("click", async () => {
+        if (fileInput.files.length === 0) {
+            alert("Veuillez sélectionner un CV avant d'analyser.");
+            return;
+        }
+
+        const secteursVal = document.getElementById("secteurs").value;
+        if (!secteursVal.trim()) {
+            alert("Veuillez renseigner vos secteurs avant d'analyser.");
+            return;
+        }
+
+        const formData = new FormData(form);
+        analyzeBtn.textContent = "Analyse en cours...";
+        analyzeBtn.disabled = true;
+
+        try {
+            const response = await fetch('/api/analyze', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                renderAnalysis(data.analysis);
+                infoSecteurBox.classList.remove("hidden");
+            } else {
+                alert(data.error || "Erreur lors de l'analyse");
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+            alert("Impossible de contacter le serveur.");
+        } finally {
+            analyzeBtn.textContent = "Analyser mon profil 💡";
+            analyzeBtn.disabled = false;
+        }
+    });
+
+    function renderAnalysis(analysis) {
+        let html = "";
+        
+        if (analysis.missing_keywords && analysis.missing_keywords.length > 0) {
+            html += `<div class="info-item">
+                        <h4>🔑 Mots-clés manquants recommandés</h4>
+                        <div>`;
+            analysis.missing_keywords.forEach(kw => {
+                html += `<span class="keyword-badge">${kw}</span>`;
+            });
+            html += `   </div>
+                     </div>`;
+        }
+
+        if (analysis.certifications && analysis.certifications.length > 0) {
+            html += `<div class="info-item">
+                        <h4>📜 Certifications à envisager</h4>
+                        <p>${analysis.certifications.join('<br>')}</p>
+                     </div>`;
+        }
+
+        if (analysis.tips && analysis.tips.length > 0) {
+            html += `<div class="info-item">
+                        <h4>💡 Astuces Profil</h4>
+                        <p>${analysis.tips.join('<br><br>')}</p>
+                     </div>`;
+        }
+
+        if (html === "") {
+            html = "<p>Votre profil semble bien correspondre aux secteurs choisis !</p>";
+        }
+
+        infoSecteurContent.innerHTML = html;
+    }
+
     // Modal functionality
     const methodLink = document.getElementById("method-link");
     const methodModal = document.getElementById("method-modal");

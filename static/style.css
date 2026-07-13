@@ -261,6 +261,67 @@ body {
     background-color: var(--success);
 }
 
+.clay-btn-secondary {
+    background-color: var(--text-light);
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Info Secteur Box */
+.info-secteur {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-md);
+    box-shadow: inset 2px 2px 5px rgba(163,177,198,0.4),
+                inset -2px -2px 5px rgba(255,255,255,0.8);
+}
+
+.info-secteur h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-item {
+    margin-bottom: 1rem;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.info-item p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.keyword-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+    box-shadow: 2px 2px 4px rgba(163,177,198,0.4);
+}
+
 /* Result Area */
 .result-card {
     text-align: center;
