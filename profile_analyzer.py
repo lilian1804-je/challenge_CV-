@@ -63,9 +63,9 @@ def analyze_profile(secteurs, cv_keywords, profile_level):
     
     # Generic advice based on profile level
     if profile_level == "student":
-        analysis_results["tips"].append("💡 En tant qu'étudiant, mettez en avant vos projets académiques et votre motivation.")
+        analysis_results["tips"].append("En tant qu'étudiant, mettez en avant vos projets académiques et votre motivation.")
     elif profile_level == "experienced":
-        analysis_results["tips"].append("💡 Pour un profil confirmé, assurez-vous de bien chiffrer vos réalisations et votre impact.")
+        analysis_results["tips"].append("Pour un profil confirmé, assurez-vous de bien chiffrer vos réalisations et votre impact.")
     
     matched_categories = set()
     
@@ -76,7 +76,7 @@ def analyze_profile(secteurs, cv_keywords, profile_level):
                 
     if not matched_categories:
         # Default advice if no category matches
-        analysis_results["tips"].append("💡 Ajoutez des mots-clés spécifiques aux outils logiciels que vous maîtrisez dans ce secteur.")
+        analysis_results["tips"].append("Ajoutez des mots-clés spécifiques aux outils logiciels que vous maîtrisez dans ce secteur.")
         return analysis_results
 
     # Aggregate advice for matched categories
@@ -96,7 +96,7 @@ def analyze_profile(secteurs, cv_keywords, profile_level):
             
         # Tips
         if data["tips"] not in analysis_results["tips"]:
-            analysis_results["tips"].append("💡 " + data["tips"])
+            analysis_results["tips"].append(data["tips"])
             
     # Deduplicate and limit missing keywords
     analysis_results["missing_keywords"] = list(set(analysis_results["missing_keywords"]))[:7]

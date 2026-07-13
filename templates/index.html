@@ -37,12 +37,12 @@
                 </div>
                 <div class="button-group">
                     <button type="submit" id="submit-btn" class="clay-btn">Lancer la recherche</button>
-                    <button type="button" id="analyze-btn" class="clay-btn clay-btn-secondary">Analyser mon profil 💡</button>
+                    <button type="button" id="analyze-btn" class="clay-btn clay-btn-secondary">Analyser mon profil</button>
                 </div>
                 
                 <!-- Info Secteur Box (Hidden by default) -->
                 <div id="info-secteur-box" class="info-secteur hidden">
-                    <h3>📊 Info Secteur</h3>
+                    <h3>Info Secteur</h3>
                     <div id="info-secteur-content">
                         <!-- Content injected via JS -->
                     </div>
@@ -57,13 +57,13 @@
             </div>
             
             <div id="success-state" class="hidden">
-                <h2>🎉 Recherche terminée !</h2>
+                <h2>Recherche terminée !</h2>
                 <p id="result-message"></p>
                 <a id="download-btn" href="#" class="clay-btn clay-btn-success">Télécharger les résultats (CSV)</a>
             </div>
 
             <div id="error-state" class="hidden">
-                <h2>⚠️ Oups !</h2>
+                <h2>Oups !</h2>
                 <p id="error-message" class="error-text"></p>
             </div>
         </div>
@@ -78,17 +78,17 @@
     <div id="method-modal" class="modal-overlay hidden">
         <div class="modal-content clay-card">
             <div class="modal-header">
-                <h2>Notre Méthodologie 🧠</h2>
+                <h2>Notre Méthodologie</h2>
                 <button id="close-modal" class="close-btn">&times;</button>
             </div>
             <div class="modal-body">
-                <h3>📄 1. Analyse du CV</h3>
+                <h3>1. Analyse du CV</h3>
                 <p>Votre CV (PDF, DOCX ou TXT) est d'abord lu pour en extraire le texte brut. Le système compte la fréquence d'apparition des mots de plus de 3 lettres en ignorant les mots vides (stopwords). Les 25 mots-clés les plus fréquents sont conservés. L'outil détecte également automatiquement votre niveau d'expérience (étudiant, junior, ou expérimenté) en repérant certains mots (ex: "stage", "alternance", "3 ans d'expérience").</p>
 
-                <h3>🎯 2. Intégration du Secteur</h3>
+                <h3>2. Intégration du Secteur</h3>
                 <p>Les secteurs que vous avez saisis sont combinés avec les mots-clés extraits de votre CV pour générer plusieurs requêtes de recherche très précises. Par exemple, si vous tapez "data science" et que votre profil est "étudiant", l'outil va générer des requêtes comme <em>« data science offre stage recrutement »</em> ou <em>« data science stage fin d'études carrière »</em>.</p>
 
-                <h3>🌐 3. Recherche et Tri (Web Scraping)</h3>
+                <h3>3. Recherche et Tri (Web Scraping)</h3>
                 <p>Ces requêtes sont envoyées au moteur de recherche DuckDuckGo. L'outil récupère les URL et analyse chaque page trouvée. Il possède une liste de <strong>"Jobboards" généralistes</strong> (Indeed, LinkedIn, Welcome to the Jungle...). Tout ce qui n'est pas dans cette liste est considéré avec une priorité haute comme étant potentiellement un <strong>Site Carrière d'entreprise</strong> (ex: jobs.airbus.com). Enfin, l'outil filtre les pages hors-sujet et classe vos résultats finaux en séparant les entreprises directes des agrégateurs.</p>
             </div>
         </div>

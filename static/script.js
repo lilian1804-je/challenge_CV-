@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Erreur:", error);
             alert("Impossible de contacter le serveur.");
         } finally {
-            analyzeBtn.textContent = "Analyser mon profil 💡";
+            analyzeBtn.textContent = "Analyser mon profil";
             analyzeBtn.disabled = false;
         }
     });
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
         if (analysis.missing_keywords && analysis.missing_keywords.length > 0) {
             html += `<div class="info-item">
-                        <h4>🔑 Mots-clés manquants recommandés</h4>
+                        <h4>Mots-clés manquants recommandés</h4>
                         <div>`;
             analysis.missing_keywords.forEach(kw => {
                 html += `<span class="keyword-badge">${kw}</span>`;
@@ -165,14 +165,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (analysis.certifications && analysis.certifications.length > 0) {
             html += `<div class="info-item">
-                        <h4>📜 Certifications à envisager</h4>
+                        <h4>Certifications à envisager</h4>
                         <p>${analysis.certifications.join('<br>')}</p>
                      </div>`;
         }
 
         if (analysis.tips && analysis.tips.length > 0) {
             html += `<div class="info-item">
-                        <h4>💡 Astuces Profil</h4>
+                        <h4>Astuces Profil</h4>
                         <p>${analysis.tips.join('<br><br>')}</p>
                      </div>`;
         }
